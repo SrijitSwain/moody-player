@@ -1,0 +1,76 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* FULL SCREEN WRAPPER */
+.app-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ANIMATED COLORFUL BACKGROUND */
+.app-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, #1db95455, transparent 40%),
+    radial-gradient(circle at 80% 30%, #8b5cf655, transparent 40%),
+    radial-gradient(circle at 50% 80%, #06b6d455, transparent 40%),
+    linear-gradient(120deg, #020617, #0f172a);
+  animation: bgFlow 18s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes bgFlow {
+  0% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(40deg); }
+  100% { filter: hue-rotate(0deg); }
+}
+
+/* MAIN APP */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  color: #fff;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(
+    90deg,
+    #1db954,
+    #22c55e,
+    #06b6d4,
+    #a855f7
+  );
+  background-size: 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: logoFlow 6s linear infinite;
+}
+
+@keyframes logoFlow {
+  0% { background-position: 0%; }
+  100% { background-position: 300%; }
+}
